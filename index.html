@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Стратегическая сессия №3 — Ключевые инсайты</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      line-height: 1.7;
+      padding: 40px 20px 80px;
+    }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    /* HEADER */
+    .header { text-align: center; margin-bottom: 60px; }
+    .header .label {
+      display: inline-block;
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      color: #fff; font-size: 11px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 20px; margin-bottom: 20px;
+    }
+    .header h1 { font-size: 38px; font-weight: 800; color: #f8fafc; line-height: 1.2; margin-bottom: 16px; }
+    .header p { color: #94a3b8; font-size: 16px; max-width: 600px; margin: 0 auto; }
+
+    /* CHAPTER HEADER */
+    .chapter-header { border-radius: 20px; padding: 32px 36px; margin-bottom: 40px; }
+    .chapter-header.violet-ch { background: linear-gradient(135deg, #1e1b4b 0%, #1a1730 100%); border: 1px solid #4c1d95; }
+    .chapter-header.teal-ch   { background: linear-gradient(135deg, #042f2e 0%, #0a1f1f 100%); border: 1px solid #0f766e; }
+    .chapter-header.blue-ch   { background: linear-gradient(135deg, #0c1a2e 0%, #0a1525 100%); border: 1px solid #1e40af; }
+    .chapter-header .ch-num { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 10px; }
+    .chapter-header.violet-ch .ch-num { color: #a78bfa; }
+    .chapter-header.teal-ch .ch-num   { color: #2dd4bf; }
+    .chapter-header.blue-ch .ch-num   { color: #93c5fd; }
+    .chapter-header h2 { font-size: 30px; font-weight: 800; color: #f8fafc; line-height: 1.2; margin-bottom: 8px; }
+    .chapter-header p  { font-size: 15px; color: #94a3b8; }
+
+    /* SECTION */
+    .section { margin-bottom: 48px; }
+    .section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .section-title .icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .section-title h2 { font-size: 22px; font-weight: 700; color: #f1f5f9; }
+
+    /* CARDS */
+    .card { background: #1e2330; border: 1px solid #2d3748; border-radius: 16px; padding: 24px; margin-bottom: 16px; }
+    .card h3 { font-size: 16px; font-weight: 700; color: #f1f5f9; margin-bottom: 10px; }
+    .card p, .card li { font-size: 15px; color: #94a3b8; }
+    .card ul, .card ol { padding-left: 20px; }
+    .card li { margin-bottom: 8px; }
+
+    .card.highlight { background: linear-gradient(135deg, #1e1b4b 0%, #1e2330 100%); border-color: #4c1d95; }
+    .card.highlight h3 { color: #c4b5fd; }
+    .card.blue   { background: linear-gradient(135deg, #0c1a2e 0%, #1e2330 100%); border-color: #1e40af; }
+    .card.blue h3 { color: #93c5fd; }
+    .card.green  { background: linear-gradient(135deg, #052e16 0%, #1e2330 100%); border-color: #166534; }
+    .card.green h3 { color: #86efac; }
+    .card.amber  { background: linear-gradient(135deg, #1c1400 0%, #1e2330 100%); border-color: #92400e; }
+    .card.amber h3 { color: #fcd34d; }
+    .card.teal   { background: linear-gradient(135deg, #042f2e 0%, #1e2330 100%); border-color: #0f766e; }
+    .card.teal h3 { color: #5eead4; }
+    .card.red    { background: linear-gradient(135deg, #1f0505 0%, #1e2330 100%); border-color: #7f1d1d; }
+    .card.red h3 { color: #fca5a5; }
+
+    /* RULE */
+    .rule { background: #1e2330; border-left: 4px solid #7c3aed; border-radius: 0 12px 12px 0; padding: 18px 22px; margin-bottom: 14px; }
+    .rule.teal-rule { border-left-color: #0d9488; }
+    .rule .rule-number { font-size: 12px; font-weight: 700; color: #7c3aed; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px; }
+    .rule.teal-rule .rule-number { color: #0d9488; }
+    .rule p { font-size: 16px; font-weight: 600; color: #f1f5f9; margin-bottom: 4px; }
+    .rule .sub { font-size: 14px; color: #94a3b8; font-weight: 400; }
+
+    /* QUOTE */
+    .quote { background: #16213e; border: 1px solid #2d3748; border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; position: relative; }
+    .quote::before { content: '"'; position: absolute; top: -4px; left: 16px; font-size: 60px; color: #7c3aed; font-family: Georgia, serif; line-height: 1; }
+    .quote p { font-size: 16px; color: #cbd5e1; font-style: italic; padding-top: 16px; }
+    .quote .author { font-size: 13px; color: #64748b; margin-top: 10px; font-style: normal; }
+
+    /* FORMULA */
+    .formula { background: #1e2330; border: 1px solid #2d3748; border-radius: 16px; padding: 24px; text-align: center; margin-bottom: 16px; }
+    .formula-row { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .formula-block { background: #0f1117; border: 1px solid #374151; border-radius: 10px; padding: 12px 18px; font-size: 14px; font-weight: 600; color: #c4b5fd; }
+    .formula-arrow { font-size: 22px; color: #4b5563; }
+
+    /* STEP */
+    .step { display: flex; gap: 16px; margin-bottom: 16px; }
+    .step .step-num { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #7c3aed, #2563eb); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #fff; flex-shrink: 0; }
+    .step.teal-step .step-num { background: linear-gradient(135deg, #0d9488, #0369a1); }
+    .step .step-body h4 { font-size: 15px; font-weight: 700; color: #f1f5f9; margin-bottom: 4px; }
+    .step .step-body p { font-size: 14px; color: #94a3b8; }
+
+    /* GRID */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .header h1 { font-size: 28px; }
+    }
+
+    /* TAG */
+    .tag { display: inline-block; background: #1e2330; border: 1px solid #374151; border-radius: 20px; padding: 4px 12px; font-size: 12px; color: #94a3b8; margin: 3px; }
+
+    /* DIVIDER */
+    .divider { border: none; height: 1px; background: linear-gradient(to right, transparent, #2d3748, transparent); margin: 40px 0; }
+
+    /* RESULT ITEM */
+    .result-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; border-bottom: 1px solid #1e2330; }
+    .result-item:last-child { border-bottom: none; }
+    .result-item .check { color: #22c55e; font-size: 18px; margin-top: 2px; }
+    .result-item p { font-size: 15px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="label">AI Marketolog</div>
+    <h1>Стратегическая сессия №3<br>Ключевые инсайты</h1>
+    <p>Разбор бизнеса Натальи Пилипенко (Tata School — онлайн-школа английского для детей) и блиц по Роману (недвижимость + AI в Днепре). Главные темы: реактивация базы, новый формат через дешёвый дофамин и выход из спадающего тренда.</p>
+  </div>
+
+  <!-- ============ УЧАСТНИК 1: НАТАЛЬЯ ============ -->
+  <div class="chapter-header violet-ch">
+    <div class="ch-num">Участник 1</div>
+    <h2>Наталья Пилипенко — Tata School</h2>
+    <p>Онлайн-школа английского для детей 6–15 лет. Бизнес в режиме выживания, маржинальность ~13%, слиты $2300 в таргет без окупаемости. Запрос: оживить проект или закрыть.</p>
+  </div>
+
+  <!-- ТОЧКА А -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#1e1b4b;">📍</div>
+      <h2>Точка А — что есть сейчас</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="card blue">
+        <h3>Бизнес</h3>
+        <ul>
+          <li>57 активных клиентов</li>
+          <li>Выручка ₴1,5 млн за 13 месяцев</li>
+          <li>Прибыль ₴200 000</li>
+          <li>Маржинальность ~13%</li>
+          <li>$214 годовая выручка с клиента</li>
+          <li>$17 чистыми в месяц с ученика</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h3>Что не работает</h3>
+        <ul>
+          <li>$2 300 слиты в таргет за 5 месяцев</li>
+          <li>$1 200 — зарплата таргетологу</li>
+          <li>118 запросов в директ → 2–4 платящих клиента</li>
+          <li>CAC: $800–1 750 за клиента</li>
+          <li>Воронка через сайт-конструктор (тильда)</li>
+          <li>Лили в пустую: трафик без воронки</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card amber">
+      <h3>🎯 Структура аудитории</h3>
+      <ul>
+        <li><b>Ядро:</b> подростки 11–14 лет (родители — субъект, ребёнок — объект услуги)</li>
+        <li>67% учеников у одного преподавателя — Лук'яненко (высокий риск)</li>
+        <li>42% пришли по рекомендациям</li>
+        <li>39% базы — должники (76 уроков в долг)</li>
+        <li>Большинство клиентов с офлайна, перешли в онлайн с 2022 года</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ГЛАВНЫЙ РЕФРЕЙМ -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#4c1d95;">🔄</div>
+      <h2>Главные рефреймы Влада</h2>
+    </div>
+
+    <div class="quote">
+      <p>Ты находишься на рынке, который дохнет. Английский — это умирающее животное, и ты пытаешься пристроиться и насиловать его дальше. Это спадающий тренд.</p>
+      <div class="author">— Влад про нишу английского языка</div>
+    </div>
+
+    <div class="quote">
+      <p>Основной актив, который у тебя есть сейчас — не курсы, не Instagram, не команда. Это твоя клиентская база. Лояльные клиенты на протяжении 5 лет — вот что у тебя есть.</p>
+      <div class="author">— Тезис №1</div>
+    </div>
+
+    <div class="quote">
+      <p>Английский как язык в течение года может перестать существовать. У меня в AirPods 4 уже есть синхронный переводчик. "Учи английский — будешь успешным" больше не работает.</p>
+      <div class="author">— Про спадающий тренд</div>
+    </div>
+
+    <div class="card highlight">
+      <h3>💡 Ключевой инсайт сессии</h3>
+      <p>Дети этого поколения — дофаминовые наркоманы (мультики, TikTok, игры). Им тяжело концентрироваться. Задача предпринимателя — <b>превратить дешёвый дофамин в дорогой</b>: упаковать обучение в игровую форму, в которую ребёнок хочет приходить сам.</p>
+    </div>
+  </div>
+
+  <!-- ДВА ПУТИ -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#0c1a2e;">🛤️</div>
+      <h2>Развилка — два возможных пути</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="card amber">
+        <h3>Путь A: оживить английский</h3>
+        <p>Новый формат — обучение английскому в Roblox. Дети играют в любимые игры (Catch the Brain Road, 99 ночей в лесу) на английском. Система мотивации через робаксы как часть оплаты курса.</p>
+        <p style="margin-top:10px;color:#fcd34d;"><b>Цена теста: $350</b></p>
+      </div>
+      <div class="card green">
+        <h3>Путь B: AI для подростков (выбран)</h3>
+        <p>Новое направление обучения подростков работе с нейросетями. Закрытая презентация для родителей, продажа через реактивацию существующей базы. Без таргета, без новой команды учителей.</p>
+        <p style="margin-top:10px;color:#86efac;"><b>Цель: $2 000 → $10 000 в месяц</b></p>
+      </div>
+    </div>
+
+    <div class="quote">
+      <p>Я бы вообще не занимался обучением английскому. Я бы посмотрел на детей, на родителей — что им нужно. Английский — это умирающий тренд, AI — восходящий.</p>
+      <div class="author">— Влад</div>
+    </div>
+  </div>
+
+  <!-- ПУТЬ A: ENGLISH + ROBLOX -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#1c1400;">🎮</div>
+      <h2>Путь A — английский через Roblox</h2>
+    </div>
+
+    <div class="card">
+      <h3>Концепция нового УТП</h3>
+      <p>Первая в Украине школа английского для детей, которая обучает через игру в Roblox с внедрением AI, интерактивов и системы мотивации через робаксы. Дети приходят не учиться, а играть — обучение происходит как побочный эффект.</p>
+    </div>
+
+    <div class="formula">
+      <div class="formula-row">
+        <div class="formula-block">Дешёвый дофамин<br><small>(игры, TikTok)</small></div>
+        <div class="formula-arrow">→</div>
+        <div class="formula-block">Игровое обучение<br><small>(Roblox + AI)</small></div>
+        <div class="formula-arrow">→</div>
+        <div class="formula-block">Дорогой дофамин<br><small>(достижение + язык)</small></div>
+      </div>
+    </div>
+
+    <div class="card highlight">
+      <h3>🎁 Механика робаксов как бонусной системы</h3>
+      <p>Часть оплаты курса конвертируется в робаксы для ребёнка. Звёздочки за активность на уроке → копятся в кабинете → конвертируются в робаксы. Аккаунты со скинами в популярных играх (99 ночей в лесу) покупаются на чёрном рынке по 5 грн вместо $100.</p>
+    </div>
+
+    <div class="quote">
+      <p>Я стал лучшим батей в галактике, потому что начал покупать ребёнку дорогие скины по 5 гривен. Если в конце пробного урока мы выдаём такой аккаунт — ребёнок приходит к маме и говорит: "Я хочу".</p>
+      <div class="author">— Про методологию пробного урока</div>
+    </div>
+
+    <div class="section-title" style="margin-top:32px;">
+      <div class="icon" style="background:#1e1b4b;">📊</div>
+      <h2>Экономика теста</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="card blue">
+        <h3>Вложения</h3>
+        <ul>
+          <li>$200 — рекламный бюджет</li>
+          <li>$150 — таргетолог</li>
+          <li>$50 — нейронки</li>
+          <li><b>Итого: $400</b></li>
+        </ul>
+      </div>
+      <div class="card green">
+        <h3>Цель теста</h3>
+        <p>Зафиксировать цену пробного урока и возвратность всей воронки. Только после этого думать о бизнес-процессах, команде, найме.</p>
+        <p style="margin-top:8px;"><b>Целевой ROI: x70</b> с $1 вложенного → $70 годовых</p>
+      </div>
+    </div>
+
+    <div class="card amber">
+      <h3>⚙️ Бизнес-процесс пробного урока</h3>
+      <ol>
+        <li>Квиз-воронка: возраст, любимая игра, уровень английского</li>
+        <li>Запись на пробный урок с выбором времени</li>
+        <li>Менеджер вручную подтверждает, загружает по 5–10 уроков в день</li>
+        <li>Учитель проводит урок: 15 минут игры в Roblox + английская лексика</li>
+        <li>В конце — бонусный аккаунт со скином</li>
+        <li><b>KPI:</b> ребёнок приходит к маме и говорит "хочу"</li>
+        <li>Менеджер продаёт курс родителю (3 / 6 / 12 месяцев)</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ПУТЬ B: AI ДЛЯ ПОДРОСТКОВ -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#052e16;">🤖</div>
+      <h2>Путь B — AI для подростков (выбрано)</h2>
+    </div>
+
+    <div class="quote">
+      <p>Мне сейчас легче было бы погрузиться в AI для подростков. Это меньше работы по перестройке команды учителей. Я чувствую огонёк — пойти именно сюда.</p>
+      <div class="author">— Наталья</div>
+    </div>
+
+    <div class="card green">
+      <h3>Почему этот путь проще для Натальи</h3>
+      <ul>
+        <li>Нет уровней (как в английском) — меньше градаций</li>
+        <li>Нет пробных уроков с детьми — продаём через презентацию родителям</li>
+        <li>Нет нужды переобучать существующих учителей</li>
+        <li>Легче нанять новых под этот формат, чем переучить старых</li>
+        <li>Используется существующая база — не нужны новые лиды</li>
+        <li>Растущий тренд: AI-грамотность нужна детям прямо сейчас</li>
+      </ul>
+    </div>
+
+    <div class="section-title" style="margin-top:32px;">
+      <div class="icon" style="background:#1e1b4b;">📐</div>
+      <h2>Продуктовая линейка</h2>
+    </div>
+
+    <div class="formula">
+      <div class="formula-row">
+        <div class="formula-block">3 месяца</div>
+        <div class="formula-arrow">→</div>
+        <div class="formula-block">6 месяцев</div>
+        <div class="formula-arrow">→</div>
+        <div class="formula-block">12 месяцев</div>
+      </div>
+      <p style="color:#94a3b8;font-size:14px;margin-top:12px;">Только три пакета. Никаких "по 8 уроков". Минимум 3 месяца — иначе нет репрезентативного результата.</p>
+    </div>
+
+    <div class="card teal">
+      <h3>💳 Опции оплаты</h3>
+      <ul>
+        <li>Wayforpay — обычные платежи</li>
+        <li>Рассрочка от Монобанка</li>
+        <li>Внутренняя рассрочка от школы</li>
+        <li>Цена пакета: $200–300+ (не 300 гривен)</li>
+      </ul>
+    </div>
+
+    <div class="card highlight">
+      <h3>📋 HTML-досье ребёнка (AI-генерация)</h3>
+      <p>После пробного занятия родителю автоматически приходит HTML-отчёт о ребёнке: проактивность, коммуникация, навыки, что должен уметь в этом возрасте, что подтянуть. <b>Roadmap "ваш ребёнок через год"</b> — как будет выглядеть, что будет уметь. Генерируется метапромтом из транскрибации зум-урока.</p>
+    </div>
+  </div>
+
+  <!-- РЕАКТИВАЦИЯ БАЗЫ -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#1e1b4b;">🔥</div>
+      <h2>Реактивация базы — главный актив</h2>
+    </div>
+
+    <div class="quote">
+      <p>Твоя задача — весь фокус внимания сосредоточить на том, где твоя база сейчас, и сделать реактивацию. Ноль вложений в рекламу, ноль маркетологов.</p>
+      <div class="author">— Влад</div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Собрать всю базу</h4>
+        <p>Личные соцсети, CRM, Telegram, Instagram, WhatsApp, Facebook. За всю карьеру — клиенты, лиды, родители, дети.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Сообщение по всем каналам</h4>
+        <p>"Привет, мы открываем новое направление — AI для подростков. Приходи на закрытую презентацию для родителей, только для своих."</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Собрать в Telegram-канал</h4>
+        <p>10, 20, 100 человек. Анонсировать формат: что ребёнок научится делать, какой возраст, пакеты обучения.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Закрытая презентация / эфир</h4>
+        <p>Показать продукт родителям. Покупка идёт от родителя — здесь не нужны пробные уроки с детьми.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Конверсия 10% от базы</h4>
+        <p>57 клиентов × 10% × $200 = $1140 минимум. Без вложений в рекламу. Только "чихнуть левым мизинцем пошевелить".</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- АЛГОРИТМ ДЕЙСТВИЙ -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#0c1a2e;">✅</div>
+      <h2>План на ближайшие 2 недели</h2>
+    </div>
+
+    <div class="card green">
+      <h3>Главные задачи</h3>
+      <div class="result-item">
+        <span class="check">✓</span>
+        <p><b>Концепт продукта.</b> Разработать программу: для кого, какой возраст, что научатся делать дети. Можно с помощью нейронки или с привлечением эксперта из чата курса.</p>
+      </div>
+      <div class="result-item">
+        <span class="check">✓</span>
+        <p><b>Самой пройти курс</b> или нанять спеца за $50/час. Понажимать кнопки в нейронках.</p>
+      </div>
+      <div class="result-item">
+        <span class="check">✓</span>
+        <p><b>Валидировать концепт</b> в чате AI-маркетолога — отправить и получить обратную связь.</p>
+      </div>
+      <div class="result-item">
+        <span class="check">✓</span>
+        <p><b>Реактивация базы</b> по всем каналам: Telegram, Instagram, Stories, WhatsApp, Facebook.</p>
+      </div>
+      <div class="result-item">
+        <span class="check">✓</span>
+        <p><b>Закрытая презентация для родителей.</b> Анонс через Telegram-канал. Продажа пакетов 3/6/12 мес.</p>
+      </div>
+      <div class="result-item">
+        <span class="check">✓</span>
+        <p><b>Общий объём задач — около 3 часов работы.</b> Всё остальное — перфекционизм.</p>
+      </div>
+    </div>
+
+    <div class="card amber">
+      <h3>🎯 Финансовая цель</h3>
+      <p>Минимум — <b>$2 000 в месяц</b> (x2 от текущей чистой прибыли).</p>
+      <p>Реалистично — <b>$10 000 в месяц</b> на существующей базе + органике без бюджета.</p>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ============ УЧАСТНИК 2: РОМАН ============ -->
+  <div class="chapter-header teal-ch">
+    <div class="ch-num">Участник 2</div>
+    <h2>Роман — Цифровое агентство недвижимости</h2>
+    <p>Днепр. 15 лет в недвижимости и инвестициях. Внедряет AI в свою сферу и продаёт коллегам-риэлторам. Запрос: обратная связь по продукту цифрового агентства.</p>
+  </div>
+
+  <!-- ЧТО ДЕЛАЕТ -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#042f2e;">🚀</div>
+      <h2>Что уже сделал</h2>
+    </div>
+
+    <div class="card teal">
+      <h3>Активы и продукты</h3>
+      <ul>
+        <li>База — крупная сеть риэлторов и инвесторов Днепра</li>
+        <li>Известные застройщики готовы платить за внедрение AI в отделы продаж</li>
+        <li>Уже отбил курс AI-маркетолога в 5 раз</li>
+        <li>Telegram-визитки для риэлторов — $15/мес подписка</li>
+        <li>Скелет цифрового агентства в Obsidian (управляющий, маркетолог, таргетолог, SMM, нотариус)</li>
+        <li>Внедряет AI коллегам в Днепре — первый в городе</li>
+      </ul>
+    </div>
+
+    <div class="quote">
+      <p>Я просто всем клиентам, инвесторам зажужжал, что углубленно внедряю AI в свою сферу. Их это так стало цеплять — люди сами заинтересованы: "О, прикольно, расскажи".</p>
+      <div class="author">— Роман</div>
+    </div>
+  </div>
+
+  <!-- ОБРАТНАЯ СВЯЗЬ ВЛАДА -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#1c1400;">💬</div>
+      <h2>Обратная связь Влада</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="card green">
+        <h3>Что хорошо</h3>
+        <ul>
+          <li>Суперхайп — всем сейчас нужен AI</li>
+          <li>Все готовы платить</li>
+          <li>Можно даже не пытаться продавать — само идёт</li>
+          <li>Применяет сразу на практике, без откладывания</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <h3>Где проблемы</h3>
+        <ul>
+          <li>Люди тупые — не умеют пользоваться</li>
+          <li>AI работает нестабильно, ломается, нужны переделки</li>
+          <li>Постоянная поддержка съест маржу</li>
+          <li>$15 подписка — это не масштаб</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quote">
+      <p>Тебе нужно сделать стандартизированное решение. Не строить пароходы, дома, огромные сложные конструкции. Делать простые решения, за которые готовы платить, и не въебаться в саппорт.</p>
+      <div class="author">— Влад про продукт</div>
+    </div>
+
+    <div class="rule teal-rule">
+      <div class="rule-number">Принцип №1</div>
+      <p>Делай дорогие решения</p>
+      <p class="sub">$12/мес подписка → $100+ подписка + установка. Карманный SaaS, от которого люди зависят.</p>
+    </div>
+
+    <div class="rule teal-rule">
+      <div class="rule-number">Принцип №2</div>
+      <p>Важен фокус</p>
+      <p class="sub">Для масштаба Романа Telegram-визитки — слишком маленькая задача. Целиться в "Илона Маска днепровской недвиги".</p>
+    </div>
+
+    <div class="quote">
+      <p>Ты можешь выделять фокус намного круче. Это маленькие деньги. Я не даю совет — это для твоего масштаба слишком маленькая задача.</p>
+      <div class="author">— Влад</div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- КЛЮЧЕВЫЕ ПРИНЦИПЫ ВСЕЙ СЕССИИ -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#4c1d95;">⚡</div>
+      <h2>10 принципов от Влада на этой сессии</h2>
+    </div>
+
+    <div class="rule">
+      <div class="rule-number">Принцип №1</div>
+      <p>База клиентов — главный актив</p>
+      <p class="sub">Не курсы, не Instagram, не команда. Лояльные клиенты на протяжении лет — то, что нельзя забрать.</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-number">Принцип №2</div>
+      <p>Не работай в спадающих трендах</p>
+      <p class="sub">"Не трахай труп мёртвого животного". Английский, традиционное образование — спадают. AI, игровое обучение — растут.</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-number">Принцип №3</div>
+      <p>УТП первично — бизнес-процесс вторичен</p>
+      <p class="sub">Сначала тест уникального предложения за $350. Только когда есть возвратность всей воронки — думаем о команде, найме, масштабе.</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-number">Принцип №4</div>
+      <p>Продавай то, что нужно людям</p>
+      <p class="sub">Не то, что выгодно тебе продавать (потому что есть преподаватели, оффлайн-история и т.д.). Сначала спрос, потом инфраструктура.</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-number">Принцип №5</div>
+      <p>Дешёвый дофамин → дорогой</p>
+      <p class="sub">Дети обречены быть несчастными от TikTok и игр. Задача предпринимателя — упаковать обучение в формат игры, превратив наркотик в развитие.</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-number">Принцип №6</div>
+      <p>Будь на уровне осознанности своей ЦА</p>
+      <p class="sub">Если ты не играешь в Roblox — ты не сделаешь релевантный продукт. Нужно знать комнаты, скины, трендовые игры. Иначе делаешь "из головы".</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-number">Принцип №7</div>
+      <p>LTV — главная экономика</p>
+      <p class="sub">Не разовые продажи, а длинные пакеты. 3 / 6 / 12 месяцев. Рассрочка. 40% выручки кейса Влада — годовые оплаты в рассрочку.</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-number">Принцип №8</div>
+      <p>Конечный результат пробного урока</p>
+      <p class="sub">Ребёнок приходит к маме и говорит "я хочу". Это твёрдое измеримое действие. Не "получить эмоцию", а "сманипулировать ребёнком в хорошем смысле".</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-number">Принцип №9</div>
+      <p>Эмоциональная продажа на конкурентном рынке</p>
+      <p class="sub">Три рычага: личный бренд, уникальный формат, технология. Рационально ты проиграешь Дуолинго и нейронкам. Только эмоция.</p>
+    </div>
+
+    <div class="rule">
+      <div class="rule-number">Принцип №10</div>
+      <p>Применяй сразу</p>
+      <p class="sub">Как Ромчик: узнал → применил → узнал → применил. Не откладывать. Не бояться говорить друзьям, чем занимаешься. "Я в новичок, но как будто эксперт".</p>
+    </div>
+  </div>
+
+  <!-- ЦИТАТЫ ВЛАДА -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#16213e;">💎</div>
+      <h2>Цитаты сессии</h2>
+    </div>
+
+    <div class="quote">
+      <p>Все дети этого поколения обречены быть несчастными. У них будут проблемы с работой, заработком, счастьем, контролем, мозгами. Тебе в этом мире — ты спасительница этих детей.</p>
+      <div class="author">— Про миссию</div>
+    </div>
+
+    <div class="quote">
+      <p>Цена этого теста для тебя — $350. Цена гипотезы. Плюс твоё время. Ты сама всё сделаешь.</p>
+      <div class="author">— Про дешёвый тест связки</div>
+    </div>
+
+    <div class="quote">
+      <p>Я держался за старое. Даже когда тренды уходили, я всё равно делал. Это был мой самый первый большой урок в жизни.</p>
+      <div class="author">— Про две главные ошибки Влада</div>
+    </div>
+
+    <div class="quote">
+      <p>Я не говорю, что я всезнающее око. Я тебе предлагаю связку. И эта связка про продвинутого родителя, который осознаёт, что учиться — это не сидеть за партами.</p>
+      <div class="author">— Про целевого клиента</div>
+    </div>
+
+    <div class="quote">
+      <p>Я люблю продавать то, что нужно. Люди хотят купить. Это намного лучше, чем продавать [плохое].</p>
+      <div class="author">— Про подход к офферу</div>
+    </div>
+  </div>
+
+  <!-- ИТОГ -->
+  <div class="card" style="text-align:center;padding:32px;">
+    <div style="font-size:28px;margin-bottom:12px;">🏁</div>
+    <h3 style="font-size:18px;margin-bottom:8px;">Итог сессии</h3>
+    <p style="color:#cbd5e1;">Наталья уходит делать концепт <b>AI-курса для подростков</b>, реактивировать базу через Telegram и провести закрытую презентацию для родителей. Цель — $2 000 в месяц минимум, $10 000 потолком. Срок — 2 недели. Объём — 3 часа работы. Роман получил рекомендацию мыслить крупнее: дорогие SaaS-решения вместо $15 подписок.</p>
+    <div style="margin-top:16px;">
+      <span class="tag">база как актив</span>
+      <span class="tag">дешёвый→дорогой дофамин</span>
+      <span class="tag">AI для подростков</span>
+      <span class="tag">УТП первично</span>
+      <span class="tag">LTV-пакеты 3/6/12</span>
+      <span class="tag">реактивация базы</span>
+      <span class="tag">x70 ROI</span>
+      <span class="tag">не трогай мёртвые тренды</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
